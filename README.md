@@ -32,3 +32,6 @@ GitHub Actions runs the same JVM test task. No artifacts are uploaded.
 ## Additional isolated account and LFS policy coverage
 
 The harness also mirrors the small pure-Java policies for captured encrypted-credential identity, fail-closed account-removal cancellation, and exact Git LFS pointer read-back/overwrite confirmation. These tests validate policy decisions only; they do not exercise Android Keystore, SharedPreferences, service lifecycle, or real GitHub requests.
+
+
+Per-file transfer record serialization and validation tests are included as a pure-Java check. The test still does not exercise SharedPreferences atomicity or Android service callbacks.
