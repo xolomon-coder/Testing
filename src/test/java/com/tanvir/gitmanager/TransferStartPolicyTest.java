@@ -21,4 +21,13 @@ public class TransferStartPolicyTest {
     @Test public void verifiedCompletionCanFinishAfterTimeoutCallback() { assertFalse(TransferStartPolicy.shouldPreserveTimeoutInterruption(true, true)); }
     @Test public void staleControlIntentStopsIdleService() { assertTrue(TransferStartPolicy.shouldStopAfterControlIntent(false)); }
     @Test public void controlIntentKeepsActiveWorkerServiceAlive() { assertFalse(TransferStartPolicy.shouldStopAfterControlIntent(true)); }
+    @Test public void timeoutRejectsLateNonCompletionFileStateWrites() {
+        assertFalse(TransferStartPolicy.shouldAllowFileStateWriteAfterTimeout(true, false));
+    }
+    @Test public void timeoutAllowsOnlyConfirmedCompletionFileStateWrites() {
+        assertTrue(TransferStartPolicy.shouldAllowFileStateWriteAfterTimeout(true, true));
+    }
+    @Test public void normalTransferAllowsNonCompletionFileStateWrites() {
+        assertTrue(TransferStartPolicy.shouldAllowFileStateWriteAfterTimeout(false, false));
+    }
 }

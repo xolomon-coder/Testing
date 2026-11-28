@@ -17,4 +17,9 @@ public final class TransferStartPolicy {
     public static boolean canStartDownload(boolean jobSaved, boolean retryRequestSaved) {
         return jobSaved && retryRequestSaved;
     }
+    /** Rejects late non-success file callbacks after a service timeout was durably recorded. */
+    public static boolean shouldAllowFileStateWriteAfterTimeout(boolean timeoutStopRequested,
+            boolean completionConfirmed) {
+        return !timeoutStopRequested || completionConfirmed;
+    }
 }
