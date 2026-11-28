@@ -6,14 +6,19 @@ import org.json.JSONObject;
 /** Keeps the durable normal-upload journal useful across multiple blob stages. */
 final class GitWriteJournal {
     private GitWriteJournal() {}
-    static void mergeStageDetails(JSONObject journal, String stage, JSONObject details) throws Exception {
+
+    static void mergeStageDetails(JSONObject journal, String stage,
+            JSONObject details) throws Exception {
         if (journal == null) throw new IllegalArgumentException("Missing Git write journal.");
+
         if ("BLOB_CREATE_PENDING".equals(stage) && details != null) {
             journal.put("pendingBlob", new JSONObject(details.toString()));
         } else if ("BLOB_CREATED".equals(stage) && details != null) {
             String path = details.optString("path", "");
             String sha = details.optString("blobSha", "");
-            if (path.isEmpty() || sha.isEmpty()) throw new IllegalArgumentException("A completed blob journal entry requires its path and SHA.");
+            if (path.isEmpty() || sha.isEmpty()) {
+                throw new IllegalArgumentException("A completed blob journal entry requires its path and SHA.");
+            }
             JSONArray oldRecords = journal.optJSONArray("blobRecords");
             JSONArray records = new JSONArray();
             if (oldRecords != null) {
@@ -34,6 +39,7 @@ final class GitWriteJournal {
         } else if ("BLOB_RESPONSE_MISMATCH".equals(stage) && details != null) {
             journal.put("blobMismatch", new JSONObject(details.toString()));
         }
+
         if (details != null) {
             java.util.Iterator<String> keys = details.keys();
             while (keys.hasNext()) {
