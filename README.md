@@ -35,3 +35,6 @@ The harness also mirrors the small pure-Java policies for captured encrypted-cre
 
 
 Per-file transfer record serialization and validation tests are included as a pure-Java check. The test still does not exercise SharedPreferences atomicity or Android service callbacks.
+
+
+Credential identity coverage includes a transfer-checkpoint policy: fingerprinted active work is permitted to continue only while the exact captured encrypted credential remains saved. Legacy queued records without a fingerprint retain their compatibility path; the Android services are not included in this harness.
